@@ -131,8 +131,7 @@ def station_stats(df):
     print("Our most common end station is: ", most_common_end_station)
 
     # display most frequent combination of start station and end station trip
-    trip_combo = df["Start Station"] + " to " + df['End Station']
-    most_common_combo = trip_combo.mode()[0]
+    most_common_combo = (df['Start Station'] + " to " + df['End Station']).value_counts().idxmax()
     print("Our most common trip combo is: ", most_common_combo)
 
     print("\nThis took %s seconds." % (time.time() - start_time))
