@@ -94,17 +94,17 @@ def time_stats(df):
         return
 
     # display the most common month
-    most_common_month = df['month'].mode()[0] # mode use 
+    most_common_month = df['month'].value_counts().idxmax() # changed to value counts
     months_name = ['January', 'February', 'March', 'April', 'May', 'June']
     common_month_name = months_name[most_common_month - 1]
     print("Our most common month of travel is: ", common_month_name)
    
     # display the most common day of week
-    most_common_day = df['day_of_week'].mode()[0]
+    most_common_day = df['day_of_week'].value_counts().idxmax()
     print("Our most common day of week chosen to travel is: ", most_common_day)
    
     # display the most common start hour
-    most_common_hour = df['hour'].mode()[0]
+    most_common_hour = df['hour'].value_counts().idxmax()
     print("Our most common hour of travel is: ", most_common_hour)
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -123,11 +123,11 @@ def station_stats(df):
         return
 
     # display most commonly used start station
-    most_common_start_station = df['Start Station'].mode()[0] 
+    most_common_start_station = df['Start Station'].value_counts().idxmax() 
     print("Our most common start station is: ", most_common_start_station)
 
     # display most commonly used end station
-    most_common_end_station = df['End Station'].mode()[0]
+    most_common_end_station = df['End Station'].value_counts().idxmax()
     print("Our most common end station is: ", most_common_end_station)
 
     # display most frequent combination of start station and end station trip
