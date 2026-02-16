@@ -11,6 +11,9 @@ This project analyzes bikeshare data from several U.S. cities to explore usage p
 The Python script allows users to filter data by city, month, and day, and then displays
 statistics such as popular travel times, stations, trip duration, and user information.
 
+### How To Run
+This project takes in user input and accounts for certain user input contingencies or desires. For example a user may not capitalize a city or may want to see more raw data. The user must follow the project cues to interact well with this data.
+
 ### Files used
 - bikeshare_2.py
 - chicago.csv
